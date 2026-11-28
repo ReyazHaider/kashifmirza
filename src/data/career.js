@@ -1,0 +1,32 @@
+export const career = [
+  {
+    period: 'Employment period: approval required',
+    title: 'Commercial clarity',
+    company: 'Company name: approval required',
+    summary: 'Turning complex market realities into clear priorities, disciplined decisions and credible plans.',
+    responsibilities: 'Responsibility details: approval required.',
+    achievements: 'Achievement details: approval required.',
+    outcomes: 'Measurable business outcomes: approval required.',
+    supporting: 'Supporting project or leadership details: approval required.',
+  },
+  {
+    period: 'Employment period: approval required',
+    title: 'Leadership that enables',
+    company: 'Company name: approval required',
+    summary: 'Building trust, bringing diverse teams together and creating the conditions for others to perform.',
+    responsibilities: 'Responsibility details: approval required.',
+    achievements: 'Achievement details: approval required.',
+    outcomes: 'Measurable business outcomes: approval required.',
+    supporting: 'Supporting project or leadership details: approval required.',
+  },
+  {
+    period: 'Employment period: approval required',
+    title: 'Transformation with purpose',
+    company: 'Company name: approval required',
+    summary: 'Connecting strategy to execution so ambitious change becomes measurable, lasting impact.',
+    responsibilities: 'Responsibility details: approval required.',
+    achievements: 'Achievement details: approval required.',
+    outcomes: 'Measurable business outcomes: approval required.',
+    supporting: 'Supporting project or leadership details: approval required.',
+  },
+];
