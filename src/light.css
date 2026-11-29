@@ -157,6 +157,9 @@ main { overflow: clip; }
 .industry-row h3 { margin: 0; font-size: 24px; letter-spacing: -.035em; }
 .industry-row p { margin: 0; max-width: 390px; color: var(--secondary); font-size: 13px; line-height: 1.7; }
 
+.career-journey { padding-top: 72px; }
+.career-journey > .section-label { margin-bottom: 32px; }
+
 @media(max-width:960px){
   .hero-title{font-size:clamp(68px,10vw,96px)}
   .duo-grid{grid-template-columns:1fr}

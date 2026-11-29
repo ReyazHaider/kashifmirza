@@ -34,7 +34,7 @@ export function usePortraitCanvas() {
       const pixels = offCtx.getImageData(0, 0, offscreen.width, offscreen.height).data;
 
       const isMobile = rect.width < 520;
-      const step = isMobile ? 12 : 10;
+      const step = isMobile ? 10 : 7;
       const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
       const drawnWidth = image.naturalWidth * scale;
       const drawnHeight = image.naturalHeight * scale;
@@ -53,7 +53,7 @@ export function usePortraitCanvas() {
           if (a < 100) continue;
 
           const brightness = (r + g + b) / 765;
-          const probability = isMobile ? 0.24 : 0.36;
+          const probability = isMobile ? 0.34 : 0.48;
           if (Math.random() > probability) continue;
 
           const targetX = offsetX + sx * scale;
@@ -142,7 +142,7 @@ export function usePortraitCanvas() {
       }
 
       particles.forEach((particle) => {
-        const drift = settled && !reduceMotion ? Math.sin(time * 0.00045 + particle.ty * 0.025) * 0.28 : 0;
+        const drift = 0;
         ctx.globalAlpha = particle.alpha;
         ctx.fillStyle = `rgb(${particle.red}, ${particle.green}, ${particle.blue})`;
         ctx.beginPath();

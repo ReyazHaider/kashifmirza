@@ -10,7 +10,10 @@ export function StorySection() {
         <h2 data-reveal>Leadership is not a position.<br /><em>It is the difference you make.</em></h2>
         <div className="intro-text" data-reveal><p>{profile.bio}</p></div>
       </div>
-      <CareerJourney />
+      <div className="career-journey" id="career">
+        <SectionLabel number="02" title="Career journey" detail="Experience in motion" />
+        <CareerJourney />
+      </div>
     </section>
   );
 }

@@ -13,7 +13,7 @@ export function Hero() {
           <span className="hero-title-line hero-title-role">Pharmaceutical<br /><em>Sales &amp; Business Leader</em></span>
         </h1>
         <div className="hero-bottom">
-          <p className="hero-copy">25+ years of experience driving healthcare growth, developing markets and building high-performing teams.</p>
+          <p className="hero-copy">{profile.introduction}</p>
           <div className="hero-actions"><a className="circle-link" href="#story" aria-label="Scroll to story"><ArrowDown /></a><span>Discover the story</span></div>
         </div>
       </div>
