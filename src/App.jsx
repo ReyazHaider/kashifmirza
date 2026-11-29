@@ -7,7 +7,7 @@ import { ApproachSection } from './components/sections/ApproachSection';
 import { IndustrySection } from './components/sections/IndustrySection';
 import { Footer } from './components/footer/Footer';
 import { setupProgressTrigger, refreshScrollTrigger } from './motion/gsapConfig';
-import { createHeroEntrance, createHeroScene, createSectionScenes, createCareerCardScenes } from './motion/scenes';
+import { createHeroScene, createSectionScenes, createCareerCardScenes } from './motion/scenes';
 import { createFooterScene } from './motion/footerScene';
 
 export default function App() {
@@ -19,14 +19,12 @@ export default function App() {
     const timerCleanup = refreshScrollTrigger();
 
     if (!reduceMotion) {
-      const heroEntrance = createHeroEntrance();
       createHeroScene();
       const sectionTimelines = createSectionScenes();
       createCareerCardScenes();
       const footerTimeline = createFooterScene();
 
       return () => {
-        heroEntrance.kill();
         timerCleanup();
         ctx.revert();
         sectionTimelines.forEach((timeline) => timeline.kill());
