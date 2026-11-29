@@ -36,6 +36,10 @@ export function createSectionScenes() {
     .fromTo('.approach', { clipPath: 'inset(8% 0 0 0)', y: 55 }, { clipPath: 'inset(0% 0 0 0)', y: 0, ease: 'none' })
     .from('.giant-quote', { y: 110, scale: .96, opacity: .15, ease: 'none' }, 0));
 
+  timelines.push(gsap.timeline({ scrollTrigger: { trigger: '.industry', start: 'top 96%', end: 'top 18%', scrub: 1 } })
+    .fromTo('.industry', { clipPath: 'inset(8% 0 0 0)', y: 55 }, { clipPath: 'inset(0% 0 0 0)', y: 0, ease: 'none' })
+    .from('.industry-heading h2', { y: 80, opacity: .15, ease: 'none' }, 0));
+
   return timelines;
 }
 

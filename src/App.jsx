@@ -4,6 +4,7 @@ import { Hero } from './components/hero/Hero';
 import { StorySection } from './components/sections/StorySection';
 import { ImpactSection } from './components/sections/ImpactSection';
 import { ApproachSection } from './components/sections/ApproachSection';
+import { IndustrySection } from './components/sections/IndustrySection';
 import { Footer } from './components/footer/Footer';
 import { setupProgressTrigger, refreshScrollTrigger } from './motion/gsapConfig';
 import { createHeroScene, createSectionScenes, createCareerCardScenes } from './motion/scenes';
@@ -46,6 +47,7 @@ export default function App() {
       <StorySection />
       <ImpactSection />
       <ApproachSection />
+      <IndustrySection />
       <Footer />
     </main>
   );
