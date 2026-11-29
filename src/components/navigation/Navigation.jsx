@@ -28,7 +28,7 @@ export function Navigation() {
   return (
     <header className={`site-header nav-editorial`}>
       <button className="wordmark" onClick={() => scrollTo('#top')} aria-label="Kashif home">
-        <img src="/images/Logo.png" alt="Kashif Mirza" />
+        <img src={`${import.meta.env.BASE_URL}images/Logo.png`} alt="Kashif Mirza" />
       </button>
 
       <nav className="desktop-navigation" aria-label="Main navigation">

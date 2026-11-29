@@ -8,7 +8,7 @@ export function usePortraitCanvas() {
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true });
     const image = new Image();
-    image.src = '/images/kashif-portrait.webp';
+    image.src = `${import.meta.env.BASE_URL}images/kashif-portrait.webp`;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
     let frame = 0;
