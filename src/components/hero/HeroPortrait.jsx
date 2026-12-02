@@ -8,8 +8,9 @@ export function HeroPortrait() {
       <div className="portrait-shell">
         <img
           className="portrait-static-fallback"
-          src={`${import.meta.env.BASE_URL}images/kashif-portrait.webp`}
+          src={`${import.meta.env.BASE_URL}images/kashif-portrait-editorial.png`}
           alt="Portrait of Kashif Mirza"
+          fetchPriority="high"
         />
         <canvas className="portrait-canvas" ref={canvasRef} aria-hidden="true" />
       </div>

@@ -22,6 +22,7 @@ export function usePortraitCanvas() {
     let width = 0;
     let height = 0;
     let resizeObserver;
+    let pointerLeftAt = 0;
 
     const resize = () => {
       const rect = shell.getBoundingClientRect();
@@ -42,7 +43,7 @@ export function usePortraitCanvas() {
       sampleContext.drawImage(image, 0, 0);
       const pixels = sampleContext.getImageData(0, 0, offscreen.width, offscreen.height).data;
 
-      const step = width < 520 ? 14 : 12;
+      const step = width < 520 ? 10 : 8;
       const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
       const drawnWidth = image.naturalWidth * scale;
       const drawnHeight = image.naturalHeight * scale;
@@ -77,15 +78,18 @@ export function usePortraitCanvas() {
       }
 
       startTime = performance.now();
-      shell.classList.add('is-ready');
+      pointer.active = false;
+      pointerLeftAt = 0;
       cancelAnimationFrame(frame);
       if (motionQuery.matches) {
         particles.forEach((particle) => {
           particle.x = particle.tx;
           particle.y = particle.ty;
         });
-        draw();
+        shell.classList.remove('is-ready', 'is-assembled');
       } else {
+        shell.classList.add('is-ready');
+        shell.classList.remove('is-assembled');
         frame = requestAnimationFrame(draw);
       }
     };
@@ -128,22 +132,39 @@ export function usePortraitCanvas() {
       context.globalAlpha = 1;
       context.restore();
 
-      if (!motionQuery.matches) frame = requestAnimationFrame(draw);
+      if (!motionQuery.matches) {
+        const initialAssemblyComplete = elapsed > 2.6;
+        const pointerAssemblyComplete = pointerLeftAt > 0 && time - pointerLeftAt > 450;
+        if (!pointer.active && initialAssemblyComplete && (!pointerLeftAt || pointerAssemblyComplete)) {
+          shell.classList.add('is-assembled');
+          frame = 0;
+          return;
+        }
+        frame = requestAnimationFrame(draw);
+      }
     }
 
     const onPointerMove = (event) => {
+      if (motionQuery.matches) return;
       const rect = shell.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
       pointer.active = true;
+      pointerLeftAt = 0;
+      shell.classList.add('is-ready');
+      shell.classList.remove('is-assembled');
+      if (!frame) frame = requestAnimationFrame(draw);
     };
-    const onPointerLeave = () => { pointer.active = false; };
+    const onPointerLeave = () => {
+      pointer.active = false;
+      pointerLeftAt = performance.now();
+    };
     const onMotionChange = () => resize();
-    const onImageError = () => shell.classList.remove('is-ready');
+    const onImageError = () => shell.classList.remove('is-ready', 'is-assembled');
 
     image.onload = resize;
     image.onerror = onImageError;
-    image.src = `${import.meta.env.BASE_URL}images/kashif-portrait.webp`;
+    image.src = `${import.meta.env.BASE_URL}images/kashif-portrait-editorial.png`;
     shell.addEventListener('pointermove', onPointerMove);
     shell.addEventListener('pointerleave', onPointerLeave);
     motionQuery.addEventListener('change', onMotionChange);
@@ -152,7 +173,7 @@ export function usePortraitCanvas() {
 
     return () => {
       cancelAnimationFrame(frame);
-      shell.classList.remove('is-ready');
+      shell.classList.remove('is-ready', 'is-assembled');
       shell.removeEventListener('pointermove', onPointerMove);
       shell.removeEventListener('pointerleave', onPointerLeave);
       motionQuery.removeEventListener('change', onMotionChange);
