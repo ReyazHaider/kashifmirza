@@ -6,7 +6,7 @@ import { ImpactSection } from './components/sections/ImpactSection';
 import { ApproachSection } from './components/sections/ApproachSection';
 import { IndustrySection } from './components/sections/IndustrySection';
 import { Footer } from './components/footer/Footer';
-import { setupProgressTrigger, refreshScrollTrigger } from './motion/gsapConfig';
+import { gsap, setupProgressTrigger, refreshScrollTrigger } from './motion/gsapConfig';
 import { createHeroScene, createSectionScenes, createCareerCardScenes } from './motion/scenes';
 import { createFooterScene } from './motion/footerScene';
 
@@ -15,24 +15,17 @@ export default function App() {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ctx = { revert: () => {} };
     const timerCleanup = refreshScrollTrigger();
+    const ctx = gsap.context(() => {
+      setupProgressTrigger();
+      if (!reduceMotion) {
+        createHeroScene();
+        createSectionScenes();
+        createCareerCardScenes();
+        createFooterScene();
+      }
+    }, page);
 
-    if (!reduceMotion) {
-      createHeroScene();
-      const sectionTimelines = createSectionScenes();
-      createCareerCardScenes();
-      const footerTimeline = createFooterScene();
-
-      return () => {
-        timerCleanup();
-        ctx.revert();
-        sectionTimelines.forEach((timeline) => timeline.kill());
-        footerTimeline.kill();
-      };
-    }
-
-    setupProgressTrigger();
     return () => {
       timerCleanup();
       ctx.revert();

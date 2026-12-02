@@ -20,16 +20,11 @@ export function Navigation() {
     return () => observers.forEach((observer) => observer?.disconnect());
   }, []);
 
-  const scrollTo = (href) => {
-    setMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <header className={`site-header nav-editorial`}>
-      <button className="wordmark" onClick={() => scrollTo('#top')} aria-label="Kashif home">
+    <header className="site-header nav-editorial">
+      <a className="wordmark" href="#top" aria-label="Kashif home">
         <img src={`${import.meta.env.BASE_URL}images/Logo.png`} alt="Kashif Mirza" />
-      </button>
+      </a>
 
       <nav className="desktop-navigation" aria-label="Main navigation">
         {navigation.map((item) => (
@@ -43,12 +38,12 @@ export function Navigation() {
       <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
         {menuOpen ? <X /> : <Menu />}
       </button>
-      <div className={`mobile-nav ${menuOpen ? 'is-open' : ''}`}>
+      <nav className={`mobile-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Mobile navigation" aria-hidden={!menuOpen} inert={!menuOpen}>
         {navigation.map((item) => (
-          <button key={item.href} onClick={() => scrollTo(item.href)}>{item.label}</button>
+          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
         ))}
-        <a href={`mailto:${profile.contactEmail}`}>Let’s connect <ArrowUpRight size={18} /></a>
-      </div>
+        <a href={`mailto:${profile.contactEmail}`} onClick={() => setMenuOpen(false)}>Let’s connect <ArrowUpRight size={18} /></a>
+      </nav>
     </header>
   );
 }

@@ -9,7 +9,7 @@ const perspectives = [
 export function IndustrySection() {
   return (
     <section className="industry section-pad" id="industry">
-      <SectionLabel number="06" title="Industry perspective" detail="Ideas from practice" />
+      <SectionLabel number="05" title="Industry perspective" detail="Ideas from practice" />
       <div className="industry-heading" data-reveal>
         <h2>Experience worth<br /><em>sharing forward.</em></h2>
       </div>

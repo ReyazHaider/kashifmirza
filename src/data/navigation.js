@@ -1,5 +1,5 @@
 export const navigation = [
-  { label: 'Story', href: '#story' },
+  { label: 'About', href: '#about' },
   { label: 'Career', href: '#career' },
   { label: 'Impact', href: '#impact' },
   { label: 'Approach', href: '#approach' },

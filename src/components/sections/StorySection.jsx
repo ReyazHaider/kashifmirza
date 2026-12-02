@@ -4,8 +4,8 @@ import { SectionLabel } from '../ui/SectionLabel';
 
 export function StorySection() {
   return (
-    <section className="intro section-pad" id="story">
-      <SectionLabel number="01" title="The story" detail="Beyond the title" />
+    <section className="intro section-pad" id="about">
+      <SectionLabel number="01" title="About me" detail="Beyond the title" />
       <div className="intro-grid">
         <h2 data-reveal>Leadership is not a position.<br /><em>It is the difference you make.</em></h2>
         <div className="intro-text" data-reveal><p>{profile.bio}</p></div>

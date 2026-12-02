@@ -1,180 +1,164 @@
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export function usePortraitCanvas() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const shell = canvas?.closest('.portrait-shell');
+    if (!canvas || !shell) return;
 
-    const ctx = canvas.getContext('2d', { alpha: true });
+    const context = canvas.getContext('2d', { alpha: true });
+    if (!context) return;
+
     const image = new Image();
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const particles = [];
+    const pointer = { x: -1000, y: -1000, active: false };
     let frame = 0;
-    let particles = [];
-    let revealProgress = { value: 0 };
-    let settled = false;
+    let startTime = 0;
+    let width = 0;
+    let height = 0;
+    let resizeObserver;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const buildParticles = () => {
-      const rect = canvas.getBoundingClientRect();
+    const resize = () => {
+      const rect = shell.getBoundingClientRect();
       if (!rect.width || !rect.height || !image.naturalWidth) return;
 
+      width = rect.width;
+      height = rect.height;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const offscreen = document.createElement('canvas');
       offscreen.width = image.naturalWidth;
       offscreen.height = image.naturalHeight;
-      const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
-      offCtx.drawImage(image, 0, 0);
-      const pixels = offCtx.getImageData(0, 0, offscreen.width, offscreen.height).data;
+      const sampleContext = offscreen.getContext('2d', { willReadFrequently: true });
+      if (!sampleContext) return;
+      sampleContext.drawImage(image, 0, 0);
+      const pixels = sampleContext.getImageData(0, 0, offscreen.width, offscreen.height).data;
 
-      const isMobile = rect.width < 520;
-      const step = isMobile ? 10 : 7;
-      const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
+      const step = width < 520 ? 14 : 12;
+      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
       const drawnWidth = image.naturalWidth * scale;
       const drawnHeight = image.naturalHeight * scale;
-      const offsetX = (rect.width - drawnWidth) / 2;
-      const offsetY = (rect.height - drawnHeight) / 2;
+      const offsetX = (width - drawnWidth) / 2;
+      const offsetY = (height - drawnHeight) / 2;
+      particles.length = 0;
 
-      particles = [];
       for (let sy = 0; sy < image.naturalHeight; sy += step) {
         for (let sx = 0; sx < image.naturalWidth; sx += step) {
           const index = (sy * image.naturalWidth + sx) * 4;
-          const r = pixels[index];
-          const g = pixels[index + 1];
-          const b = pixels[index + 2];
-          const a = pixels[index + 3];
+          const red = pixels[index];
+          const green = pixels[index + 1];
+          const blue = pixels[index + 2];
+          if (pixels[index + 3] < 100) continue;
 
-          if (a < 100) continue;
-
-          const brightness = (r + g + b) / 765;
-          const probability = isMobile ? 0.34 : 0.48;
-          if (Math.random() > probability) continue;
-
-          const targetX = offsetX + sx * scale;
-          const targetY = offsetY + sy * scale;
+          const tx = offsetX + sx * scale;
+          const ty = offsetY + sy * scale;
           const angle = Math.random() * Math.PI * 2;
-          const distance = rect.width * (0.18 + Math.random() * 0.72);
-
+          const distance = Math.max(width, height) * (0.3 + Math.random() * 0.9);
           particles.push({
-            tx: targetX,
-            ty: targetY,
-            x: rect.width / 2 + Math.cos(angle) * distance,
-            y: rect.height * (0.22 + Math.random() * 0.58),
-            vx: 0,
-            vy: 0,
-            delay: 0.18 + Math.random() * 1.15,
-            size: isMobile ? 1.05 + Math.random() * 1.25 : 0.9 + Math.random() * 1.35,
-            alpha: 0.24 + brightness * 0.62,
-            red: r,
-            green: g,
-            blue: b,
+            tx,
+            ty,
+            x: width / 2 + Math.cos(angle) * distance,
+            y: height / 2 + Math.sin(angle) * distance,
+            delay: Math.random() * 0.48 + (ty / height) * 0.4,
+            size: Math.max(2, step * scale * (1.04 + Math.random() * 0.08)),
+            red,
+            green,
+            blue,
           });
         }
       }
 
-      particles.sort((a, b) => a.ty - b.ty);
-
-      if (reduceMotion) {
+      startTime = performance.now();
+      shell.classList.add('is-ready');
+      cancelAnimationFrame(frame);
+      if (motionQuery.matches) {
         particles.forEach((particle) => {
           particle.x = particle.tx;
           particle.y = particle.ty;
         });
-        settled = true;
         draw();
-        return;
+      } else {
+        frame = requestAnimationFrame(draw);
       }
-
-      gsap.timeline({ delay: 0.12 })
-        .to(revealProgress, {
-          value: 1,
-          duration: 2.15,
-          ease: 'power2.out',
-          onUpdate: () => { settled = false; },
-        })
-        .call(() => { settled = true; });
-
-      particles.forEach((particle) => {
-        gsap.to(particle, {
-          x: particle.tx,
-          y: particle.ty,
-          duration: 1.65,
-          delay: particle.delay,
-          ease: 'power3.out',
-        });
-      });
-
-      cancelAnimationFrame(frame);
-      draw();
     };
 
-    const draw = (time = 0) => {
-      const rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
+    function draw(time = performance.now()) {
+      context.clearRect(0, 0, width, height);
+      const elapsed = (time - startTime) / 1000;
+      const radius = Math.min(width, height) * 0.22;
 
-      ctx.save();
-      ctx.globalCompositeOperation = 'multiply';
+      context.save();
+      context.globalCompositeOperation = 'source-over';
+      particles.forEach((particle) => {
+        const progress = motionQuery.matches ? 1 : clamp((elapsed - particle.delay) / 1.55, 0, 1);
+        const eased = 1 - (1 - progress) ** 3;
+        let x = particle.x + (particle.tx - particle.x) * eased;
+        let y = particle.y + (particle.ty - particle.y) * eased;
 
-      if (!reduceMotion && !settled) {
-        ctx.strokeStyle = 'rgba(29, 29, 31, 0.09)';
-        ctx.lineWidth = 0.55;
-
-        const stride = rect.width < 520 ? 34 : 48;
-        ctx.beginPath();
-        for (let i = 0; i < particles.length; i += stride) {
-          const particle = particles[i];
-          const neighbours = particles.slice(i + 1, i + 4);
-          neighbours.forEach((neighbour) => {
-            const dx = particle.x - neighbour.x;
-            const dy = particle.y - neighbour.y;
-            if (dx * dx + dy * dy < 1900) {
-              ctx.moveTo(particle.x, particle.y);
-              ctx.lineTo(neighbour.x, neighbour.y);
-            }
-          });
+        if (pointer.active && progress > 0.35) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < radius && distance > 0) {
+            const force = (1 - distance / radius) * Math.min(width, height) * 0.22;
+            x += (dx / distance) * force;
+            y += (dy / distance) * force;
+          }
         }
-        ctx.stroke();
-      }
 
-      particles.forEach((particle) => {
-        const drift = 0;
-        ctx.globalAlpha = particle.alpha;
-        ctx.fillStyle = `rgb(${particle.red}, ${particle.green}, ${particle.blue})`;
-        ctx.beginPath();
-        ctx.arc(particle.x + drift, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fill();
+        particle.x += (x - particle.x) * 0.18;
+        particle.y += (y - particle.y) * 0.18;
+
+        context.globalAlpha = 0.35 + eased * 0.65;
+        const sourceLuminance = particle.red * 0.2126 + particle.green * 0.7152 + particle.blue * 0.0722;
+        const luminance = Math.round(clamp((sourceLuminance - 35) * 1.28 + 30, 0, 255));
+        context.fillStyle = `rgb(${luminance}, ${luminance}, ${luminance})`;
+        const half = particle.size / 2;
+        context.fillRect(particle.x - half, particle.y - half, particle.size, particle.size);
       });
 
-      ctx.restore();
+      context.globalAlpha = 1;
+      context.restore();
 
-      if (!reduceMotion) frame = requestAnimationFrame(draw);
-    };
+      if (!motionQuery.matches) frame = requestAnimationFrame(draw);
+    }
 
-    const resize = () => {
-      cancelAnimationFrame(frame);
-      gsap.killTweensOf(particles);
-      gsap.killTweensOf(revealProgress);
-      revealProgress.value = reduceMotion ? 1 : 0;
-      buildParticles();
+    const onPointerMove = (event) => {
+      const rect = shell.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.active = true;
     };
+    const onPointerLeave = () => { pointer.active = false; };
+    const onMotionChange = () => resize();
+    const onImageError = () => shell.classList.remove('is-ready');
 
-    image.onload = () => {
-      buildParticles();
-    };
+    image.onload = resize;
+    image.onerror = onImageError;
     image.src = `${import.meta.env.BASE_URL}images/kashif-portrait.webp`;
-
-    window.addEventListener('resize', resize);
+    shell.addEventListener('pointermove', onPointerMove);
+    shell.addEventListener('pointerleave', onPointerLeave);
+    motionQuery.addEventListener('change', onMotionChange);
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(shell);
 
     return () => {
       cancelAnimationFrame(frame);
-      gsap.killTweensOf(particles);
-      gsap.killTweensOf(revealProgress);
-      window.removeEventListener('resize', resize);
+      shell.classList.remove('is-ready');
+      shell.removeEventListener('pointermove', onPointerMove);
+      shell.removeEventListener('pointerleave', onPointerLeave);
+      motionQuery.removeEventListener('change', onMotionChange);
+      resizeObserver.disconnect();
+      image.onload = null;
+      image.onerror = null;
     };
   }, []);
 
