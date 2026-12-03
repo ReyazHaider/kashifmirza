@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/kashifmirza/',
+  // Relative asset URLs work both at the custom domain root and GitHub Pages' project path.
+  base: './',
   plugins: [react()],
 });
