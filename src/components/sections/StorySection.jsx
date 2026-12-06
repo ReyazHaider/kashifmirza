@@ -1,19 +1,15 @@
-import { profile } from '../../data/profile';
 import { CareerJourney } from '../career/CareerJourney';
 import { SectionLabel } from '../ui/SectionLabel';
 
 export function StorySection() {
   return (
-    <section className="intro section-pad" id="about">
-      <SectionLabel number="01" title="About me" detail="Beyond the title" />
-      <div className="intro-grid">
-        <h2 data-reveal>Leadership is not a position.<br /><em>It is the difference you make.</em></h2>
-        <div className="intro-text" data-reveal><p>{profile.bio}</p></div>
+    <section className="career-section section-pad" id="career" data-chapter="career">
+      <SectionLabel number="01" title="Career progression" detail="From field sales to national leadership" />
+      <div className="career-intro">
+        <h2>Experience built<br /><em>step by step.</em></h2>
+        <p>A career progression across pharmaceutical sales and business leadership.</p>
       </div>
-      <div className="career-journey" id="career">
-        <SectionLabel number="02" title="Career journey" detail="Experience in motion" />
-        <CareerJourney />
-      </div>
+      <CareerJourney />
     </section>
   );
 }

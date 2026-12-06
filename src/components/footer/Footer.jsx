@@ -6,7 +6,7 @@ export function Footer() {
   const dnaCanvasRef = useDnaCanvas();
 
   return (
-    <footer className="footer section-pad">
+    <footer className="footer section-pad" id="contact" data-chapter="contact">
       <div className="footer-identity" aria-hidden="true">
         <canvas ref={dnaCanvasRef} className="dna-canvas" />
         <div className="dna-dimension dna-dimension-one">Healthcare</div>
@@ -16,7 +16,7 @@ export function Footer() {
       </div>
       <div className="footer-name" aria-label="Kashif Mirza"><span>KASHIF MIRZA</span></div>
       <div className="footer-inner">
-        <div className="section-label"><span>06 / The next chapter</span><span>Open to meaningful conversations</span></div>
+        <div className="section-label"><span>07 / The next chapter</span><span>Open to meaningful conversations</span></div>
         <h2 data-reveal>Let’s make<br /><em>what’s next</em> count.</h2>
         <a className="footer-cta" href={`mailto:${profile.contactEmail}`}>Start a conversation <ArrowUpRight /></a>
       </div>

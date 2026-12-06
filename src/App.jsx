@@ -3,11 +3,13 @@ import { Navigation } from './components/navigation/Navigation';
 import { Hero } from './components/hero/Hero';
 import { StorySection } from './components/sections/StorySection';
 import { ImpactSection } from './components/sections/ImpactSection';
-import { ApproachSection } from './components/sections/ApproachSection';
-import { IndustrySection } from './components/sections/IndustrySection';
+import { CommercialSection } from './components/sections/CommercialSection';
+import { CommercialPracticeSection } from './components/sections/CommercialPracticeSection';
+import { LeadershipSection } from './components/sections/LeadershipSection';
+import { MarketSection } from './components/sections/MarketSection';
 import { Footer } from './components/footer/Footer';
 import { gsap, setupProgressTrigger, refreshScrollTrigger } from './motion/gsapConfig';
-import { createHeroScene, createSectionScenes, createCareerCardScenes } from './motion/scenes';
+import { createHeroScene, createChapterScenes, createCareerTimelineScene, createDiagramScenes } from './motion/scenes';
 import { createFooterScene } from './motion/footerScene';
 
 export default function App() {
@@ -17,11 +19,12 @@ export default function App() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timerCleanup = refreshScrollTrigger();
     const ctx = gsap.context(() => {
-      setupProgressTrigger();
       if (!reduceMotion) {
+        setupProgressTrigger();
         createHeroScene();
-        createSectionScenes();
-        createCareerCardScenes();
+        createChapterScenes();
+        createCareerTimelineScene();
+        createDiagramScenes();
         createFooterScene();
       }
     }, page);
@@ -38,9 +41,11 @@ export default function App() {
       <Navigation />
       <Hero />
       <StorySection />
+      <CommercialSection />
       <ImpactSection />
-      <ApproachSection />
-      <IndustrySection />
+      <CommercialPracticeSection />
+      <LeadershipSection />
+      <MarketSection />
       <Footer />
     </main>
   );

@@ -1,10 +1,10 @@
 export const profile = {
   name: 'Kashif Mirza',
-  headline: 'Move with purpose.',
-  heroDescriptor: 'LEADER',
-  eyebrow: 'Pharmaceutical Sales · Market Development · Leadership',
-  introduction: '25+ years of pharmaceutical leadership, commercial strategy and market development across healthcare.',
-  bio: 'I work at the intersection of commercial ambition, strategic clarity and human leadership. The aim is simple: create momentum that lasts.',
+  headline: 'Pharmaceutical & healthcare commercial leader',
+  heroDescriptor: 'COMMERCIAL LEADERSHIP',
+  eyebrow: '25+ years · Pharmaceutical & healthcare',
+  introduction: 'Commercial leadership across strategy, market development, sales execution and people.',
+  bio: 'More than 25 years in pharmaceutical and healthcare leadership, progressing from field sales to national sales leadership.',
   approach: 'Clarity before activity',
   contactEmail: 'hello@kashifmirza.com',
 };

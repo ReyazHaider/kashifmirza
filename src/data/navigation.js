@@ -1,7 +1,8 @@
 export const navigation = [
-  { label: 'About', href: '#about' },
   { label: 'Career', href: '#career' },
+  { label: 'Mandate', href: '#mandate' },
   { label: 'Impact', href: '#impact' },
-  { label: 'Approach', href: '#approach' },
-  { label: 'Perspective', href: '#industry' },
+  { label: 'Practice', href: '#practice' },
+  { label: 'Leadership', href: '#leadership' },
+  { label: 'Markets', href: '#markets' },
 ];
